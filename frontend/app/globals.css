@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* MORE corporate palette. Blue leads. Red is kept for the logo and for things that need action. */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #365fb0;
+  --color-brand-dark: #2c4f96;
+  --color-brand-soft: #edf4fc; /* Ice blue. The illustrations sit on exactly this color. */
+  --color-sky: #448ecd;
+  --color-cloud: #f7f9fc;
+  --color-paper: #ffffff;
+  --color-ink: #101d3b;
+  --color-muted: #55617a;
+  --color-line: #dfe5ee;
+  --color-line-strong: #c3cddc;
+  --color-warn: #d9a441;
+  --color-warn-soft: #fbf2dd;
+  --color-warn-ink: #76500a;
+  --color-critical: #ce1924;
+  --color-critical-soft: #fcecec;
+  --color-good: #1c7053;
+  --color-good-soft: #e4f3ed;
+  /* Chart series, checked for color-vision separation. Assign in this order. */
+  --color-series-1: #365fb0;
+  --color-series-2: #1f9e8f;
+  --color-series-3: #8a5cb8;
+  --color-series-4: #d08a1d;
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { background: var(--color-cloud); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  body { font-size: 14px; line-height: 1.5; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+@utility field {
+  height: 2.25rem; width: 100%; border: 1px solid var(--color-line-strong); border-radius: 5px; background: var(--color-paper); padding-inline: 0.625rem; font-size: 0.875rem;
+  &:disabled { background: var(--color-cloud); color: var(--color-muted); }
+}
+
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in { from { transform: translateX(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-appear { animation: appear 0.15s ease-out; }
+.animate-slide { animation: slide-in 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media print { .no-print { display: none !important; } html { background: #fff; } }

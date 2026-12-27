@@ -1,0 +1,9 @@
+line-length = 240
+target-version = "py312"
+exclude = ["alembic/versions/0001_tables.py"]
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "E501", "E702"]  # FastAPI declares dependencies as defaults; long data rows stay on one line
+[lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]  # the environment is set before the app is imported
+"app/models/__init__.py" = ["F401"]

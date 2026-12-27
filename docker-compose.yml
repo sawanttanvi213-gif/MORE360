@@ -1,0 +1,57 @@
+# Local demonstration: docker compose up --build, then http://localhost:3000
+name: more360
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: more360
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-more360}
+      POSTGRES_DB: more360
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U more360 -d more360"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  setup: # creates or updates the tables, then adds the demonstration workspace if it is missing
+    build: ./backend
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli seed"]
+    environment: &api-env
+      DATABASE_URL: postgresql+psycopg://more360:${POSTGRES_PASSWORD:-more360}@db:5432/more360
+      APP_ENV: ${APP_ENV:-local}
+      AUTH_PROVIDER: ${AUTH_PROVIDER:-local}
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-me-before-deploying}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+      SUPABASE_JWT_SECRET: ${SUPABASE_JWT_SECRET:-}
+      DEMO_LOGIN_ENABLED: ${DEMO_LOGIN_ENABLED:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-more360}
+      AI_PROVIDER: ${AI_PROVIDER:-offline}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-false}
+      WEBHOOK_URL: ${WEBHOOK_URL:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    build: ./backend
+    environment: *api-env
+    depends_on:
+      setup: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db:

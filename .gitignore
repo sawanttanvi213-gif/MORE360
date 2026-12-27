@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.env.local
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+more360-start.log
+preview/dist/
