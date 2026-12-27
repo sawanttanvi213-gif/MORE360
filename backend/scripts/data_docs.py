@@ -166,7 +166,7 @@ def kpi_dictionary() -> str:
            "| On-Time Delivery Rate | Share of projects completed in the selected period by their target date | Completed on or before target / completed with a target date × 100 | projects |",
            "| Budget Utilization | Share of approved budget already spent, active projects with an approved budget | Actual expenditure / approved budget × 100 | budgets, expenses |",
            "| Resource Utilization | Share of available hours already planned, next six weeks | Allocated hours / available capacity × 100 | project_assignments, tasks, resource_availability |",
-           "| Projects Requiring Attention | Open projects with at least one warning or critical flag | Count | See [analytics methodology](14-analytics-methodology.md#project-health) |", "",
+           "| Projects Requiring Attention | Open projects with at least one warning or critical flag | Count | See [analytics methodology](analytics-method.md#project-health) |", "",
            "A measure with a missing or zero denominator shows “Not available”, never 0.", "",
            "## Recorded KPIs in the demonstration workspace", "",
            "**The baselines and targets are fictional demonstration values.** MORE's own must be agreed with each KPI owner before use.", "",
@@ -184,7 +184,7 @@ def kpi_dictionary() -> str:
 def main() -> None:
     listed = [n for _, names in GROUPS.values() for n in names]
     assert sorted(listed) == sorted(Base.metadata.tables), set(Base.metadata.tables) ^ set(listed)
-    for name, text in (("11-entity-relationship-diagram.md", erd()), ("12-data-dictionary.md", dictionary()), ("13-kpi-dictionary.md", kpi_dictionary())):
+    for name, text in (("appendix/11-entity-relationship-diagram.md", erd()), ("appendix/12-data-dictionary.md", dictionary()), ("kpi-dictionary.md", kpi_dictionary())):
         (DOCS / name).write_text(text)
         print(name)
 

@@ -49,7 +49,7 @@ test("the other departments are named as coming soon, with nothing behind them",
 });
 
 const VIEWS: [Role, { nav: string[]; areas: string[]; sees: string[]; hides: string[] }][] = [
-  ["executive", { nav: ["Overview", "My work", "Projects", "Tasks", "People", "Money", "Teams", "Ask a question", "Reports"], areas: ["Marketing", "MOREtv", "Youth"], sees: ["Money spent, all areas", "Waiting for your answer", "Coming soon"], hides: ["How the trips were rated"] }],
+  ["executive", { nav: ["Overview", "My work", "Projects", "Tasks", "People", "Money", "Try a decision", "Teams", "Ask a question", "Reports"], areas: ["Marketing", "MOREtv", "Youth"], sees: ["Money spent, all areas", "Waiting for your answer", "Coming soon"], hides: ["How the trips were rated"] }],
   ["manager", { nav: ["Overview", "My work", "Projects", "Tasks", "People", "Money", "My team", "Ask a question", "Reports"], areas: ["Marketing", "MOREtv"], sees: ["Your team's money spent"], hides: ["Waiting for your answer", "Coming soon", "How the trips were rated", "Youth Entrepreneurship"] }],
   ["coordinator", { nav: ["Overview", "My work", "Projects", "Tasks", "People", "My team", "Ask a question", "Reports"], areas: ["Youth"], sees: ["How the trips were rated", "Sample data"], hides: ["money spent", "Coming soon", "MOREtv"] }],
   ["employee", { nav: ["My work", "Projects", "Tasks", "Ask a question"], areas: [], sees: ["Open tasks", "Here is your own work"], hides: ["money", "Coming soon", "Youth"] }],
@@ -87,4 +87,16 @@ test("the Executive Director and the Marketing Manager see different money", asy
     await expect(page.getByRole("group", { name: "Team", exact: true })).toHaveCount(role === "executive" ? 1 : 0);
   }
   expect(approved[0]).toBeGreaterThan(approved[1]);
+});
+
+test("a paused project with overdue tasks is never called on track", async ({ page }) => {
+  await signIn(page, "executive");
+  await open(page, "/");
+  const card = page.getByRole("region", { name: "Marketing" }), podcast = card.getByRole("listitem").filter({ hasText: "Community Podcast" });
+  await expect(card).toContainText("1 on hold");
+  await expect(podcast).toContainText("Needs attention");
+  await expect(podcast).toContainText("On hold. Planned for");
+  await expect(page.locator("main")).toContainText("1 paused project still has overdue tasks");
+  await open(page, "/projects?flag=paused_late");
+  await expect(page.locator("main tbody tr")).toHaveCount(1);
 });

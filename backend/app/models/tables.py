@@ -1,4 +1,4 @@
-"""All tables. Grouped as in docs/11-entity-relationship-diagram.md."""
+"""All tables. Grouped as in docs/appendix/11-entity-relationship-diagram.md."""
 from datetime import date, datetime
 
 from sqlalchemy import JSON, Boolean, CheckConstraint, Date, DateTime, Float, ForeignKey, String, UniqueConstraint, func

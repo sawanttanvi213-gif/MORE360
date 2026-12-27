@@ -6,7 +6,7 @@ const root = path.resolve(import.meta.dirname, ".."), shim = (f: string) => path
 /** The preview uses the app's pages as they are, apart from these words and the redirect, which cannot leave the page here. */
 const SWAPS: Record<string, [string, string][]> = {
   "app/login/page.tsx": [['[email, setEmail] = useState("")', '[email, setEmail] = useState("executive@demo.more360")'], ['[password, setPassword] = useState("")', '[password, setPassword] = useState("demo-more360")'], ["Choose a role to fill in its email. The demo password is in the README. All records are synthetic.", "Choose a role, then Sign in. The demo password is filled in. All records are synthetic."], ['window.location.assign("/")', 'go("/")']],
-  "components/shell.tsx": [["Demonstration workspace.", "Preview 1.7 with demo data."], [" All people, projects and figures are synthetic.", " Everything is synthetic, and changes are not saved."], ['window.location.assign("/login")', 'go("/login")']],
+  "components/shell.tsx": [["Demonstration workspace.", "Preview 1.8 with demo data."], [" All people, projects and figures are synthetic.", " Everything is synthetic, and changes are not saved."], ['window.location.assign("/login")', 'go("/login")']],
   "lib/api.ts": [['window.location.assign("/login")', 'go("/login")'], ["window.location.pathname", "location.hash"], ['!== "/login" ', '!== "#view-login" ']],
 };
 const swap: Plugin = { name: "preview-swaps", enforce: "pre", transform(code, id) {

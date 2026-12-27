@@ -2,13 +2,27 @@
 
 A decision-support platform that helps a small organization answer three questions: what needs attention, who has time, and which project comes next.
 
-**Status:** working software with synthetic data, version 1.7. MORE has not adopted it, and it has not been deployed to a hosting provider. Every person, project and figure in the demonstration is fictional, and so are the show ideas, field trips and survey. See [BUILD_STATUS.md](BUILD_STATUS.md) for what was tested and what was not.
+**Status:** working software with synthetic data, version 1.8. MORE has not adopted it, and it has not been deployed to a hosting provider. Every person, project and figure in the demonstration is fictional, and so are the show ideas, field trips and survey. See [BUILD_STATUS.md](BUILD_STATUS.md) for what was tested and what was not.
 
 ![The Executive Director's first page](docs/images/view-executive.png)
 
 ## Who did what
 
 Tanvi Sawant identified the problem during an internship at MORE, wrote the brief, supplied the artwork, chose the scope and roles, and directed the changes from one version to the next. **Claude, Anthropic's AI model, wrote the code, tests and documents.** The commit messages say the same.
+
+## Start here: can we launch another youth program?
+
+The **Try a decision** page compares three answers on a copy of the data, before anyone commits. The figures are synthetic.
+
+![Three ways to start a new youth cohort, compared](docs/images/scenarios.png)
+
+It checks people, skills and money for each option, says what falls short, and leaves the choice to the Executive Director.
+
+## Why three areas
+
+> The first version covered seven departments, and I found it overwhelming to take in all at once. I narrowed it to Marketing, MOREtv and Youth, the areas I worked on during my internship, so I could check that the prototype worked well on a small set of features before adding more.
+>
+> Tanvi Sawant
 
 ## Four people, four views
 
@@ -39,8 +53,6 @@ The views decide what is shown first. The limits on money, participant records a
 | Try a decision | Test a hire, a delay or a new program on a copy. Real projects change only on approval |
 | Ask a question | Answers from the records, with sources. Works without an API key |
 | Reports | Ten reports as PDF, Excel and CSV |
-
-![Try a decision](docs/images/scenarios.png)
 
 **Built for seven departments, shown with two.** Real Estate, Community Development, Green Energy, Website & Digital Management, and Administration are marked "Coming soon". Their pages are in the code. `python -m app.cli seed --reset --all-departments` opens them, with a full view, three more accounts and a team of twenty.
 
@@ -113,7 +125,7 @@ The browser tests need both servers running and rebuild the demonstration worksp
 
 ## How it is built
 
-Next.js, TypeScript, Tailwind CSS, shadcn-style components and Recharts in front. FastAPI, SQLAlchemy, Pandas, SciPy and scikit-learn behind. PostgreSQL with row-level security. One rule holds it together: every number is calculated in one place, so pages, reports and the assistant agree. More in [System Architecture](docs/10-system-architecture.md).
+Next.js, TypeScript, Tailwind CSS, shadcn-style components and Recharts in front. FastAPI, SQLAlchemy, Pandas, SciPy and scikit-learn behind. PostgreSQL with row-level security. One rule holds it together: every number is calculated in one place, so pages, reports and the assistant agree. More in [System Architecture](docs/appendix/10-system-architecture.md).
 
 ## Look and artwork
 
@@ -121,24 +133,17 @@ Colors are tokens in `frontend/app/globals.css`. The supplied artwork is unchang
 
 ## Two workspaces
 
-The **demonstration** workspace is synthetic. The **organization** workspace starts empty. The database itself refuses a row that belongs to the other one. Participant records stay refused in the organization workspace until a [privacy and security review](docs/24-security-and-data-protection.md#review-before-real-participant-records) is recorded.
+The **demonstration** workspace is synthetic. The **organization** workspace starts empty. The database itself refuses a row that belongs to the other one. Participant records stay refused in the organization workspace until a [privacy and security review](docs/appendix/24-security-and-data-protection.md#review-before-real-participant-records) is recorded.
 
 ## Documentation
 
-The documents describe the full design with all seven departments and roles.
+Start with these three:
 
-| Business | Technical | Use and quality |
-|---|---|---|
-| [Requirements](docs/01-business-requirements.md) | [Architecture](docs/10-system-architecture.md) | [User manual](docs/20-user-manual.md) |
-| [Problem statement](docs/02-problem-statement.md) | [Entity relationships](docs/11-entity-relationship-diagram.md) | [Interview demonstration](docs/22-interview-demo-script.md) |
-| [Stakeholders](docs/03-stakeholder-analysis.md) | [Data dictionary](docs/12-data-dictionary.md) | [Case study](docs/21-project-case-study.md) |
-| [Current process](docs/04-current-state-process.md) | [KPI dictionary](docs/13-kpi-dictionary.md) | [Test plan](docs/17-test-plan.md) |
-| [Future process](docs/05-future-state-process.md) | [Analytics](docs/14-analytics-methodology.md) | [Acceptance checklist](docs/18-uat-checklist.md) |
-| [Functional](docs/06-functional-requirements.md) and [nonfunctional](docs/07-nonfunctional-requirements.md) requirements | [Optimization](docs/15-optimization-methodology.md) | [Deployment](docs/19-deployment-guide.md) |
-| [User stories](docs/08-user-stories.md) and [acceptance criteria](docs/09-acceptance-criteria.md) | [Data lineage](docs/23-data-lineage.md) | [Security and data protection](docs/24-security-and-data-protection.md) |
-| [Measuring benefits](docs/26-measuring-benefits.md) | [Webhooks and n8n](docs/25-webhooks-and-n8n.md) | [AI governance](docs/16-ai-governance.md) |
+1. [Case study](docs/case-study.md): the problem, the decisions and what was hard
+2. [KPI dictionary](docs/kpi-dictionary.md): what each measure means and how it is calculated
+3. [Analytics method](docs/analytics-method.md): scoring, health rules, forecasts and their limits
 
-The original plan is in [docs/00-architecture-plan.md](docs/00-architecture-plan.md).
+The requirements, architecture, security and test documents are in the [appendix](docs/appendix/README.md).
 
 ## Reuse
 

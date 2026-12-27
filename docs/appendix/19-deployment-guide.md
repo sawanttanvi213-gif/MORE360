@@ -10,11 +10,11 @@ docker compose up --build
 
 Open http://localhost:3000. Set `WEB_PORT` to use another port. The first start creates the tables and the demonstration workspace. `docker compose down` stops it. Adding `-v` also **deletes the database**.
 
-For local use without Docker, see the [README](../README.md).
+For local use without Docker, see the [README](../../README.md).
 
 ## Settings
 
-All settings are environment variables, listed with comments in [.env.example](../.env.example).
+All settings are environment variables, listed with comments in [.env.example](../../.env.example).
 
 | Variable | Production value |
 |---|---|

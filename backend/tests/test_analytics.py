@@ -5,7 +5,8 @@ import pytest
 
 from app.analytics import capacity, finance, forecasting, optimizer, scenarios
 from app.analytics import prioritization as pz
-from app.analytics.portfolio import Assignment, Leave, Person, PlannedTask, Portfolio, ProjectFacts, safe_div, week_share, workdays
+from app.analytics.insights import health
+from app.analytics.portfolio import DEFAULT_SETTINGS, Assignment, Leave, Person, PlannedTask, Portfolio, ProjectFacts, safe_div, week_share, workdays
 from app.core.util import find_cycle
 
 MON = date(2026, 6, 15)
@@ -211,3 +212,9 @@ def test_demonstration_starts_on_a_working_day():
     from app.seed.generator import working_day
 
     assert [working_day(date(2026, 12, d)) for d in (24, 25, 26, 27, 28)] == [date(2026, 12, d) for d in (24, 25, 25, 25, 28)]
+
+
+def test_a_paused_project_is_never_on_track():
+    quiet, late = project(1, status="On Hold", owner_id=1, success_metrics="x"), project(2, status="On Hold", owner_id=1, success_metrics="x", tasks_overdue=6)
+    assert health(quiet, MON, DEFAULT_SETTINGS) == "On Hold"
+    assert health(late, MON, DEFAULT_SETTINGS) == "Needs attention"

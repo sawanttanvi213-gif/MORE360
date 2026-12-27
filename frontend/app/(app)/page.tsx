@@ -79,7 +79,7 @@ export default function ExecutiveOverview() {
           <Detail label="Project health, team capacity, budgets, delivery over time, milestones and priorities">
           <div className="grid gap-6 xl:grid-cols-2">
             <div className="space-y-6">
-            <ChartSection title="Project health" note={`${d.health.find((h) => h.health === "On track")?.count ?? 0} of ${d.health.reduce((s, h) => s + h.count, 0)} running projects are on track${d.finance_visible ? "" : ", not counting budgets your role cannot see"}`}>
+            <ChartSection title="Project health" note={`${d.health.find((h) => h.health === "On track")?.count ?? 0} of ${d.health.reduce((s, h) => s + h.count, 0)} open projects are on track${d.finance_visible ? "" : ", not counting budgets your role cannot see"}`}>
               <div className="flex h-7 gap-0.5" role="img" aria-label={d.health.map((h) => `${h.count} ${h.health}`).join(", ")}>{d.health.map((h) => <div key={h.health} style={{ flex: h.count, background: HEALTH_COLOR[h.health] ?? "#8b97ab" }} className="first:rounded-l-[4px] last:rounded-r-[4px]" />)}</div>
               <ul className="mt-4 divide-y">{d.health.map((h) => <li key={h.health}><Link href={carry({ health: h.health })} className="flex items-center gap-2 py-2 hover:text-brand"><span aria-hidden className="size-2.5 rounded-[2px]" style={{ background: HEALTH_COLOR[h.health] ?? "#8b97ab" }} /><span className="flex-1">{h.health}</span><span className="num font-medium">{h.count}</span></Link></li>)}</ul>
             </ChartSection>

@@ -1,15 +1,15 @@
 # Build Status
 
-Last verified: 27 December 2026, version 1.7.0. Rows marked 1.1.0 were not repeated.
+Last verified: 26 December 2026, version 1.8.0. Rows marked 1.1.0 were not repeated.
 
 ## Verification results
 
 | Check | Result |
 |---|---|
-| Backend tests, real PostgreSQL 16 | 92 passed, 0 failed |
+| Backend tests, real PostgreSQL 16 | 93 passed, 0 failed |
 | Component tests | 22 passed, 0 failed |
 | Browser tests in Chrome, every department | 78 passed, 0 failed |
-| Browser tests in Chrome, Marketing, MOREtv and Youth only, all four accounts | 11 passed, 0 failed |
+| Browser tests in Chrome, Marketing, MOREtv and Youth only, all four accounts | 12 passed, 0 failed |
 | Python lint, TypeScript check, production build | No errors |
 | Browser preview, all four accounts | 221 page views without an error |
 | Fresh copy installed from the README (1.1.0) | Worked: clone, install, migrate with a non-superuser database user, seed, build, sign in |
@@ -20,9 +20,16 @@ Last verified: 27 December 2026, version 1.7.0. Rows marked 1.1.0 were not repea
 | Known vulnerabilities, frontend | 0 (`npm audit`) |
 | Known vulnerabilities, backend | 1: Pillow 13.0.0, CVE-2026-137940, no fixed version published yet. It comes with the PDF library. MORE360 never opens an uploaded image |
 
-The browser tests include the full 14-step demonstration, ten reports in three formats, four screen widths, and detectable WCAG 2.1 A and AA rules on every section. The twenty checks required by the brief are mapped in the [test plan](docs/17-test-plan.md).
+The browser tests include the full 14-step demonstration, ten reports in three formats, four screen widths, and detectable WCAG 2.1 A and AA rules on every section. The twenty checks required by the brief are mapped in the [test plan](docs/appendix/17-test-plan.md).
 
 > In this public repository, MORE's own show ideas, trip list and survey questions are replaced with samples.
+
+## Changed in 1.8.0
+
+- A project on hold is no longer called On track or counted as under way. It shows On Hold, or Needs attention while it still has overdue tasks, and Overview says what to decide.
+- **Try a decision** is in the main menu.
+- Three documents are featured: the case study, the KPI dictionary and the analytics method. The rest are in `docs/appendix`.
+- `npm run typecheck` works on a fresh copy, without a build first.
 
 ## Changed in 1.7.0
 
@@ -102,7 +109,7 @@ The browser tests include the full 14-step demonstration, ten reports in three f
 | Work | Needs |
 |---|---|
 | Validate requirements, process maps, weights and roles | Stakeholders at MORE |
-| User acceptance testing | Real users, [checklist](docs/18-uat-checklist.md) |
+| User acceptance testing | Real users, [checklist](docs/appendix/18-uat-checklist.md) |
 | Privacy and security review, penetration test | A qualified reviewer |
 | Load test, screen-reader test, Safari and Firefox | Time and a hosted copy |
 

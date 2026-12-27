@@ -37,7 +37,7 @@
 
 ## Running the tests
 
-See the [README](../README.md#tests). Workflow tests rebuild the database named in `TEST_DATABASE_URL` and refuse a name without “test”. **Browser tests rebuild the demonstration workspace** and change it.
+See the [README](../../README.md#tests). Workflow tests rebuild the database named in `TEST_DATABASE_URL` and refuse a name without “test”. **Browser tests rebuild the demonstration workspace** and change it.
 
 ## Not covered
 

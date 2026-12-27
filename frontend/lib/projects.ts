@@ -1,10 +1,12 @@
 import type { ProjectRow } from "./types";
 
 export const FLAGS: Record<string, string> = {
-  attention: "Requires attention", overdue: "Past target date", inactive: "No recent update", no_owner: "No owner", no_next_action: "No next action", blocked: "Blocked", behind: "Behind plan", missed_milestone: "Missed milestone",
+  attention: "Requires attention", overdue: "Past target date", inactive: "No recent update", no_owner: "No owner", no_next_action: "No next action", blocked: "Blocked", behind: "Behind plan", missed_milestone: "Missed milestone", paused_late: "On hold with overdue tasks",
   over_budget: "Over budget", forecast_overrun: "Forecast over budget", near_budget: "Near budget limit", dependency: "Waiting on another project", no_metrics: "No success metrics",
 };
 export const RUNNING = ["Active", "Approved", "On Hold"];
+/** Work that is moving or ready to start. A paused project is open, but not under way. */
+export const UNDER_WAY = ["Active", "Approved"];
 
 /** The one place that decides which rows match the filters in the address. */
 export function filterProjects(rows: ProjectRow[], f: Record<string, string>): ProjectRow[] {

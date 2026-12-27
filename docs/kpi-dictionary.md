@@ -12,7 +12,7 @@ Always calculated, never typed in. Shown on the Executive Overview.
 | On-Time Delivery Rate | Share of projects completed in the selected period by their target date | Completed on or before target / completed with a target date × 100 | projects |
 | Budget Utilization | Share of approved budget already spent, active projects with an approved budget | Actual expenditure / approved budget × 100 | budgets, expenses |
 | Resource Utilization | Share of available hours already planned, next six weeks | Allocated hours / available capacity × 100 | project_assignments, tasks, resource_availability |
-| Projects Requiring Attention | Open projects with at least one warning or critical flag | Count | See [analytics methodology](14-analytics-methodology.md#project-health) |
+| Projects Requiring Attention | Open projects with at least one warning or critical flag | Count | See [analytics methodology](analytics-method.md#project-health) |
 
 A measure with a missing or zero denominator shows “Not available”, never 0.
 

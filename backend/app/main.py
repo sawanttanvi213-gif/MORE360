@@ -38,7 +38,7 @@ async def lifespan(_app: FastAPI):
 
 
 PUBLIC_DOCS = get_settings().app_env != "production"
-app = FastAPI(title="MORE360 API", version="1.7.0", lifespan=lifespan, redoc_url=None, docs_url="/api/docs" if PUBLIC_DOCS else None, openapi_url="/api/openapi.json" if PUBLIC_DOCS else None)
+app = FastAPI(title="MORE360 API", version="1.8.0", lifespan=lifespan, redoc_url=None, docs_url="/api/docs" if PUBLIC_DOCS else None, openapi_url="/api/openapi.json" if PUBLIC_DOCS else None)
 
 
 @app.middleware("http")

@@ -32,6 +32,8 @@ def project_flags(p: ProjectFacts, today: date, settings: dict) -> list[dict]:
             add("overdue", "critical", f"{(today - p.target).days} days past its target date")
         if p.owner_id is None:
             add("no_owner", "warning", "No owner")
+    if p.status == "On Hold" and p.tasks_overdue:
+        add("paused_late", "warning", f"On hold with {plural(p.tasks_overdue, 'overdue task')}")
     if p.status == "Active":
         idle = p.days_since_update(today)
         if idle is None or idle >= settings["inactive_days"]:
@@ -60,7 +62,7 @@ def project_flags(p: ProjectFacts, today: date, settings: dict) -> list[dict]:
 
 
 def health(p: ProjectFacts, today: date, settings: dict) -> str:
-    """On track, Needs attention, At risk, or Not started."""
+    """On track, Needs attention or At risk. A paused project without a problem is On Hold, because nothing is moving that could be on track."""
     if p.status not in OPEN_FOR_WORK:
         return p.status
     levels = [f["severity"] for f in project_flags(p, today, settings)]
@@ -68,7 +70,7 @@ def health(p: ProjectFacts, today: date, settings: dict) -> str:
         return "At risk"
     if "warning" in levels:
         return "Needs attention"
-    return "On track"
+    return "On Hold" if p.status == "On Hold" else "On track"
 
 
 def open_dependencies(pf: Portfolio) -> list[tuple[ProjectFacts, ProjectFacts]]:
@@ -148,6 +150,12 @@ def build_insights(pf: Portfolio, *, decisions: list[dict] | None = None, positi
             [f"{p.name}: {(today - p.target).days} days late" + (f", {p.progress * 100:.0f}% complete" if p.progress is not None else "") for p in late],
             "Overdue work holds on to staff that later projects are counting on.", "Agree a new date and recovery plan for each, or close the project formally.",
             "/projects?flag=overdue", "View overdue projects", late)
+    paused = sorted((p for p in in_scope if p.status == "On Hold" and p.tasks_overdue), key=lambda p: -p.tasks_overdue)
+    if paused:
+        add("paused_late", "warning", f"{plural(len(paused), 'paused project')} still {'has' if len(paused) == 1 else 'have'} overdue tasks",
+            [f"{p.name}: {plural(p.tasks_overdue, 'overdue task')}" + (f", {p.progress * 100:.0f}% complete" if p.progress is not None else "") for p in paused],
+            "People still see this work as late, and the target date assumes it is moving.", "Decide whether to restart it with new dates, or cancel it and close its tasks." if len(paused) == 1 else "For each, decide whether to restart it with new dates, or cancel it and close its tasks.",
+            "/projects?flag=paused_late", "View paused projects with overdue tasks", paused)
     for p, other in open_dependencies(pf):
         if department_id is None or p.department_id == department_id:
             why = f"{(today - other.target).days} days late" if other.is_overdue(today) else other.status.lower()

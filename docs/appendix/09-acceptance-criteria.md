@@ -1,6 +1,6 @@
 # Acceptance Criteria
 
-The last column names the automated check. Results are in [BUILD_STATUS.md](../BUILD_STATUS.md). Files: `W` is `backend/tests/test_workflows.py`, `A` is `backend/tests/test_analytics.py`, `E` is `frontend/e2e/`.
+The last column names the automated check. Results are in [BUILD_STATUS.md](../../BUILD_STATUS.md). Files: `W` is `backend/tests/test_workflows.py`, `A` is `backend/tests/test_analytics.py`, `E` is `frontend/e2e/`.
 
 | Story | Given, when, then | Check |
 |---|---|---|

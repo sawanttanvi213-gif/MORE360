@@ -97,6 +97,7 @@ ROI appears only when the project expects revenue **and** revenue is recorded. I
 | Forecast overrun | Forecast exceeds budget by more than 5% | Warning |
 | Near budget | 85% spent and under 90% complete | Warning |
 | Inactive | No update for 14 days | Warning |
+| On hold with overdue tasks | A paused project still has open tasks past their date | Warning |
 | No owner, no next action, blocked, milestone missed | As named | Warning |
 | No success metrics | As named | Information |
 

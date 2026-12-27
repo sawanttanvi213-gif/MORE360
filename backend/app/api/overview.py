@@ -46,7 +46,7 @@ def overview(db: Session = Depends(get_db), user: CurrentUser = Depends(current_
     top = sorted((p for p in projects if p.score is not None and p.status in ("Active", "Approved", "Under Evaluation")), key=lambda p: -p.score)[:6]
     return clean({
         "period": {"from": f.date_from, "to": f.date_to}, "kpis": ds.headline(db, pf, projects, f.date_from, f.date_to, f.department_id),
-        "health": [{"health": h, "count": health.get(h, 0)} for h in ("On track", "Needs attention", "At risk")], "departments": sorted(departments, key=lambda d: -d["budget"]),
+        "health": [{"health": h, "count": health.get(h, 0)} for h in ("On track", "Needs attention", "At risk", "On Hold")], "departments": sorted(departments, key=lambda d: -d["budget"]),
         "trend": ds.performance_trend(pf, projects, spend, min(f.date_to, pf.today)), "insights": items, "milestones": [x for x in milestones if x["days"] <= horizon][:8], "capacity": capacity.department_load(rows),
         "inactive": sorted(idle, key=lambda i: -i["days"]), "priorities": [{"project_id": p.id, "name": p.name, "score": p.score, "recommendation": p.recommendation, "status": p.status, "health": insights.health(p, pf.today, pf.settings)} for p in top],
         "decisions": [d for d in ds.pending_decisions(db) if d["project_id"] is None or d["project_id"] in ids], "finance_visible": user.finance_scope != "none", "has_data": bool(pf.projects),

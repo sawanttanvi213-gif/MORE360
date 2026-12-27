@@ -77,7 +77,7 @@ While the app holds only these areas, each person also starts on their own part:
 - **Not available** means the data is missing. It does not mean zero.
 - **Resource utilization** looks at the next six weeks.
 - **On-time delivery** counts projects completed in the selected dates.
-- **Health**: On track, Needs attention, At risk. Open the project to see the reasons.
+- **Health**: On track, Needs attention, At risk. A paused project shows On Hold, or Needs attention if it still has overdue tasks. Open the project to see the reasons.
 - **Estimated finish** assumes the pace so far continues.
 
 ## Good habits

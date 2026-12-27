@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { open, PAGES, type Role, signIn, watchErrors } from "./helpers";
 
 test.use({ storageState: { cookies: [], origins: [] } });
-const NAMES = ["Overview", "My work", "Projects", "Tasks", "People", "Money", "Teams", "Ask a question", "Reports"];
+const NAMES = ["Overview", "My work", "Projects", "Tasks", "People", "Money", "Try a decision", "Teams", "Ask a question", "Reports"];
 
 test("the simple view opens first, on Marketing, MOREtv and Youth", async ({ page }) => {
   const errors = watchErrors(page);

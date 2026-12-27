@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AREAS, COMING_SOON, type AreaKey, useFocus } from "@/lib/focus";
 import { day, moneyShort, number, percent, plural } from "@/lib/format";
 import { useApi, useMe } from "@/lib/hooks";
-import { RUNNING } from "@/lib/projects";
+import { RUNNING, UNDER_WAY } from "@/lib/projects";
 import type { Insight, ProjectRow } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { setView } from "@/lib/view";
@@ -33,12 +33,12 @@ export function TeamPicker({ value, onChange, all }: { value: string; onChange: 
 const needsHelp = (p: ProjectRow) => p.health === "At risk" || p.health === "Needs attention";
 
 function AreaCard({ area, rows }: { area: (typeof AREAS)[number]; rows: ProjectRow[] }) {
-  const running = rows.filter((r) => RUNNING.includes(r.status)).sort((a, b) => Number(needsHelp(b)) - Number(needsHelp(a)) || (a.target_date ?? "9").localeCompare(b.target_date ?? "9")), help = running.filter(needsHelp).length;
+  const running = rows.filter((r) => RUNNING.includes(r.status)).sort((a, b) => Number(needsHelp(b)) - Number(needsHelp(a)) || (a.target_date ?? "9").localeCompare(b.target_date ?? "9")), help = running.filter(needsHelp).length, moving = running.filter((r) => UNDER_WAY.includes(r.status)).length, held = running.length - moving;
   return (
     <section aria-label={area.name} className="flex flex-col rounded-md border bg-paper">
-      <div className="px-5 pt-4 pb-3"><h2 className="text-lg font-semibold">{area.name}</h2><p className="text-[13px] text-muted">{running.length ? <>{plural(running.length, "project")} under way. {help ? <span className="font-medium text-critical">{help} {help === 1 ? "needs" : "need"} help.</span> : "Nothing needs help."}</> : "No project under way."}</p></div>
+      <div className="px-5 pt-4 pb-3"><h2 className="text-lg font-semibold">{area.name}</h2><p className="text-[13px] text-muted">{running.length ? <>{plural(moving, "project")} under way{held > 0 && `, ${held} on hold`}. {help ? <span className="font-medium text-critical">{help} {help === 1 ? "needs" : "need"} help.</span> : "Nothing needs help."}</> : "No project under way."}</p></div>
       <ul className="flex-1 divide-y border-t">{running.slice(0, 3).map((p) => (
-        <li key={p.id}><Link href={`/projects/${p.id}`} className="block px-5 py-3 hover:bg-cloud"><span className="block font-medium">{p.name}</span><span className="mt-1.5 flex flex-wrap items-center justify-between gap-2"><Progress value={p.progress} label={`Progress of ${p.name}`} /><Health value={p.health} /></span><span className="mt-1 block text-[13px] text-muted">Due {day(p.target_date)}</span></Link></li>))}</ul>
+        <li key={p.id}><Link href={`/projects/${p.id}`} className="block px-5 py-3 hover:bg-cloud"><span className="block font-medium">{p.name}</span><span className="mt-1.5 flex flex-wrap items-center justify-between gap-2"><Progress value={p.progress} label={`Progress of ${p.name}`} /><Health value={p.health} /></span><span className="mt-1 block text-[13px] text-muted">{p.status === "On Hold" ? "On hold. Planned for" : "Due"} {day(p.target_date)}</span></Link></li>))}</ul>
       {"more" in area && <Link href={area.more.href} className="border-t px-5 py-3 text-[13.5px] text-brand hover:bg-cloud">{area.more.label}</Link>}
       <Link href={`/projects?area=${area.key}`} className="border-t px-5 py-3 text-[13.5px] text-brand hover:bg-cloud">See all {area.name} projects</Link>
     </section>
@@ -49,9 +49,9 @@ function AreaCard({ area, rows }: { area: (typeof AREAS)[number]; rows: ProjectR
 function Glance({ rows, waiting }: { rows: ProjectRow[]; waiting: number }) {
   const { teams, view } = useFocus(), me = useMe().data, lead = view === "lead", money = me?.finance_scope !== "none", own = lead || !teams[0] ? null : teams[0].id;
   const f = useApi<{ totals: Record<string, any> }>(money ? "/finance" : null, { department_id: own }), c = useApi<{ summary: Record<string, any> }>("/resources/capacity", { weeks: 6, department_id: own });
-  const running = rows.filter((r) => RUNNING.includes(r.status)), help = running.filter(needsHelp).length, t = f.data?.totals, wait = "Loading";
+  const running = rows.filter((r) => RUNNING.includes(r.status)), help = running.filter(needsHelp).length, moving = running.filter((r) => UNDER_WAY.includes(r.status)).length, held = running.length - moving, t = f.data?.totals, wait = "Loading";
   return <Figures items={[
-    { label: "Projects under way", value: number(running.length), note: help ? `${help} ${help === 1 ? "needs" : "need"} help` : "Nothing needs help", href: "/projects" },
+    { label: "Projects under way", value: number(moving), note: [help ? `${help} ${help === 1 ? "needs" : "need"} help` : "Nothing needs help", held ? `${held} on hold` : ""].filter(Boolean).join(", "), href: "/projects" },
     ...(money ? [{ label: lead ? "Money spent, all areas" : "Your team's money spent", value: t ? moneyShort(t.actual_cost) : wait, note: t && `of ${moneyShort(t.approved_budget)} approved`, href: "/finance" }] : []),
     { label: lead ? "Everyone's time booked" : "Your team's time booked", value: c.data ? percent(c.data.summary.utilization) : wait, note: "Next 6 weeks", href: "/resources" },
     ...(lead ? [{ label: "Waiting for your answer", value: number(waiting), note: waiting ? "Listed below" : "Nothing to approve"}] : []),

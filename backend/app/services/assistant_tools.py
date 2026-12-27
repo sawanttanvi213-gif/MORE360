@@ -332,7 +332,7 @@ def project_status(c: Ctx, a: Args) -> Answer:
     if p is None:
         return Answer("I could not match that to a project.", recommendation="Use the project's full name or code.", limitations=["Only project names in this workspace are matched."])
     today = c.pf.today
-    r = Answer(f"{p.name} is {p.status.lower()}" + (f" and {insights.health(p, today, c.pf.settings).lower()}" if p.status in ("Active", "Approved", "On Hold") else "") + (f", {p.progress * 100:.0f}% complete." if p.progress is not None else "."))
+    r = Answer(f"{p.name} is {p.status.lower()}" + (f" and {insights.health(p, today, c.pf.settings).lower()}" if p.status in ("Active", "Approved", "On Hold") and insights.health(p, today, c.pf.settings) != p.status else "") + (f", {p.progress * 100:.0f}% complete." if p.progress is not None else "."))
     r.metric("Owner", p.owner or "not assigned", "Verified data")
     if p.target:
         r.metric("Target date", f"{p.target:%d %b %Y}", "Verified data")
